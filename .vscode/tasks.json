@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Spiky: test", "type": "shell", "command": "sh tests/run.sh", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Spiky: probe device", "type": "shell", "command": "sh tools/spiky.sh probe", "problemMatcher": [] },
+    { "label": "Spiky: set up LED access", "type": "shell", "command": "sh tools/spiky.sh setup-led", "problemMatcher": [] },
+    { "label": "Spiky: update from GitHub", "type": "shell", "command": "sh tools/spiky.sh update", "problemMatcher": [] }
+  ]
+}

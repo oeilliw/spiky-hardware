@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stands in for gpioget and gpioset; logs calls and touches no hardware.
+if [ "${1:-}" = --version ]; then echo "fake (libgpiod) v$FAKE_API.0"; exit; fi
+echo "$(basename "$0") $*" >> "$FAKE_LOG"
+case $0 in *gpioget) echo "$FAKE_VALUE" ;; esac

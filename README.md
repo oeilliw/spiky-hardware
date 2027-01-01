@@ -4,7 +4,7 @@
 Raspberry Pi Zero W:
 
 - `spiky-led` controls the onboard LED.
-- `spiky-gpio` reads and pulses GPIO pins.
+- `spiky-gpio` reads, pulses and switches GPIO pins.
 
 ## Install on the Pi
 
@@ -42,9 +42,11 @@ Add pins to `skills/spiky-gpio/pins.conf`, then update. Edit them here, not on t
 Pi: installing overwrites the copy in the workspace. `sh tools/probe.sh` on the Pi
 reports its GPIO lines. The skill needs the `gpiod` package.
 
-`gpio.sh` enforces the pin list and time limits. The "ask before pulsing" and "do not
-edit pins.conf" rules are only instructions to the model, so do not wire up
-anything where an unexpected pulse could be dangerous.
+`gpio.sh` enforces the pin list and pulse time limits. Pins with mode `switch`,
+such as a relay, stay on until turned off, or for a set time with
+`gpio.sh on NAME SECONDS`. Restarting the Pi, or
+picoclaw, can undo the setting. The "ask first" and "do not edit pins.conf" rules are
+only instructions to the model, so do not wire up anything where an unexpected switch-on could be dangerous.
 
 ## Tests
 

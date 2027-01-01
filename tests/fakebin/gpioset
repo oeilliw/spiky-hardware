@@ -2,4 +2,10 @@
 # Stands in for gpioget and gpioset; logs calls and touches no hardware.
 if [ "${1:-}" = --version ]; then echo "fake (libgpiod) v$FAKE_API.0"; exit; fi
 echo "$(basename "$0") $*" >> "$FAKE_LOG"
+# Without a time limit, real gpioset holds the pin until killed.
+case "$*" in
+    *--hold-period*|*--mode=time*) ;;
+    *) [ -z "${FAKE_FAIL:-}" ] || { echo busy >&2; exit 1; }
+       i=0; while [ "$i" -lt 150 ]; do sleep 0.2; i=$((i + 1)); done ;;
+esac
 case $0 in *gpioget) echo "$FAKE_VALUE" ;; esac
